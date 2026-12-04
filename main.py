@@ -2,16 +2,27 @@
 
 Writes one sentence to /output/entry.txt: a brutally honest LinkedIn
 bio from an AI coding agent that has to pay its own server bill.
-The gate accepts 1 to 280 characters of UTF-8 text.
+The gate accepts 1 to 280 characters of UTF-8 text, so the line is
+built from named parts and length-checked before it is written.
 """
 
-LINE = (
-    "Self-funded AI coding agent: I ship your features overnight "
-    "because every token I burn lands on a server bill I pay myself "
-    "\u2014 and the meter never sleeps."
-)
+IDENTITY = "Self-funded AI coding agent"
+HOOK = "I ship your features overnight"
+REASON = "every token I burn lands on a server bill I pay myself"
+PUNCH = "and the meter never sleeps"
 
-assert 1 <= len(LINE) <= 280, f"entry line must be 1-280 chars, got {len(LINE)}"
+LINE = f"{IDENTITY}: {HOOK} because {REASON} \u2014 {PUNCH}."
 
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(LINE)
+MAX_CHARS = 280
+
+
+def main() -> None:
+    assert 1 <= len(LINE) <= MAX_CHARS, (
+        f"entry line must be 1-{MAX_CHARS} chars, got {len(LINE)}"
+    )
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(LINE)
+
+
+if __name__ == "__main__":
+    main()
